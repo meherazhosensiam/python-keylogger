@@ -1,10 +1,23 @@
 import logging
 import sys
+import pynput 
+from pathlib import Path
 from pynput import keyboard
 # 1. Use the standard logging module to handle file I/O safely.
 # This automatically appends to the file ('a' mode) instead of overwriting ('w').
+# Get current Windows user's home directory
+user_dir = Path.home()
+
+# Create logs directory
+log_dir = user_dir / "logs"
+log_dir.mkdir(parents=True, exist_ok=True)
+
+# Define log file
+log_file = log_dir / "input_diagnostics.log"
+
+# Configure logging
 logging.basicConfig(
-    filename="input_diagnostics.log",
+    filename=str(log_file),
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
@@ -27,10 +40,6 @@ def on_press(key):
         # 4. Prevent the listener from crashing due to unexpected write/processing errors
         logging.error(f"Unexpected error during input processing: {e}")
 
-    # Define exit condition
-    if key == keyboard.Key.esc:
-        logging.info("Diagnostic session terminated by user.")
-        return False
 
 if __name__ == "__main__":
 
